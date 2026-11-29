@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#10172a">
+  <meta name="description" content="Fruit Slice — a fast, juicy arcade slicing game.">
+  <title>Fruit Slice</title>
+  <link rel="stylesheet" href="./style.css">
+  <!-- YouTube Playables SDK must load before game code. It is a no-op outside YouTube. -->
+  <script src="https://www.youtube.com/game_api/v1"></script>
+</head>
+<body>
+  <main id="game-shell" aria-label="Fruit Slice game">
+    <canvas id="game" aria-label="Fruit Slice playfield"></canvas>
+    <div id="ui">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">✦</span><span>FRUIT <b>SLICE</b></span></div>
+        <button id="sound-btn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♫</button>
+      </header>
+
+      <section id="home" class="panel visible">
+        <div class="eyebrow">THE JUICIEST ARCADE CHALLENGE</div>
+        <h1>Slice into<br><em>the fun.</em></h1>
+        <p class="subtitle">Swipe fast. Chase combos. Avoid the bombs.</p>
+        <div class="mode-grid">
+          <button class="mode-card" data-mode="classic">
+            <span class="mode-icon">🍉</span><strong>CLASSIC</strong><small>3 lives · No pressure</small>
+          </button>
+          <button class="mode-card" data-mode="time">
+            <span class="mode-icon">⏱</span><strong>TIME ATTACK</strong><small>60 seconds · Go wild</small>
+          </button>
+          <button class="mode-card wide" data-mode="zen">
+            <span class="mode-icon">🌿</span><strong>ZEN MODE</strong><small>No bombs · No lives · Just slice</small>
+          </button>
+        </div>
+        <div class="best-line">PERSONAL BEST <span id="best-home">0</span></div>
+        <div class="hint">MOUSE OR TOUCH · SWIPE THROUGH FRUIT</div>
+      </section>
+
+      <section id="hud" class="hud hidden">
+        <div class="hud-left">
+          <div class="hud-label">SCORE</div><div id="score">0</div>
+        </div>
+        <div class="hud-center">
+          <div id="mode-label">CLASSIC</div><div id="status-value">♥ ♥ ♥</div>
+        </div>
+        <button id="pause-btn" class="icon-btn pause-btn" aria-label="Pause">Ⅱ</button>
+      </section>
+
+      <section id="pause-panel" class="panel hidden compact">
+        <div class="eyebrow">TAKE A BREATHER</div><h2>PAUSED</h2>
+        <button id="resume-btn" class="primary-btn">RESUME</button>
+        <button id="quit-btn" class="secondary-btn">MAIN MENU</button>
+      </section>
+
+      <section id="gameover" class="panel hidden compact">
+        <div class="eyebrow" id="end-eyebrow">NICE RUN!</div>
+        <h2 id="end-title">GAME OVER</h2>
+        <div class="result-score"><span id="final-score">0</span><small>POINTS</small></div>
+        <div id="new-best" class="new-best hidden">✦ NEW PERSONAL BEST ✦</div>
+        <button id="again-btn" class="primary-btn">PLAY AGAIN</button>
+        <button id="menu-btn" class="secondary-btn">MAIN MENU</button>
+      </section>
+
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <div id="combo" class="combo hidden"></div>
+    </div>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
